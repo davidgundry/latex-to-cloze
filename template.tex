@@ -1,0 +1,45 @@
+\documentclass[a4paper]{article}
+
+\newcommand\md[1]{}
+\newcommand\mq[1]{}
+\newcommand\mqq[1]{}
+
+\usepackage{ifpdf}
+\ifpdf
+
+\else
+    \renewcommand\mq[1]{\begin{verbatim}{#1}\end{verbatim}}
+    \renewcommand\mqq[1]{\begin{verbatim}#1\end{verbatim}}
+    \renewcommand\md[1]{#1}
+\fi
+
+\begin{document}
+
+\section{Part 1}
+
+Pandoc is used to convert Latex into HTML.
+
+Questions are added using the \begin{verbatim}\mq\end{verbatim} command. The \begin{verbatim}\mrk\end{verbatim} command can be used to display a number of marks, but this does not affect the conversion to the Cloze quiz.
+
+What is $1+1$ ? \mq{1:SHORTANSWER:=2}
+
+To show a description only in the Moodle quiz and not in the PDF, use the \begin{verbatim}\md\end{verbatim} command. For example this can be used to provide clarification about how answers should be entered in the quiz that is not needed in the PDF.
+
+\md{This will only be shown in the Moodle quiz, not the PDF}
+
+\section{Part 2}
+
+If questions are separated by sections, they can be split using the split option.
+
+What is $2+2$ ? \mq{1:SHORTANSWER:=4}
+
+\section{Part 3}
+
+The \begin{verbatim}\mq\end{verbatim} command automatically inserts braces. If instead you want to be able to write a string that is directly inserted into the Moodle quiz, use \begin{verbatim}\mqq\end{verbatim}. You can add your own braces in the question code text as below:
+
+What is $1+1$ ? \mqq{{1:SHORTANSWER:=2}}
+
+Note the extra braces in the above command in the Latex.
+
+
+\end{document}

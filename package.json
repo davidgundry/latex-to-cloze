@@ -1,0 +1,19 @@
+{
+  "name": "latex-to-cloze",
+  "version": "1.0.0",
+  "description": "Convert Latex documents to Moodle quiz using Cloze questions ",
+  "main": "index.js",
+  "scripts": {
+    "start": "ts-node src/app.ts --split ./data/problem-questions.tex ./out",
+    "lint": "eslint . --ext .ts"
+  },
+  "author": "David Gundry",
+  "devDependencies": {
+    "eslint": "^8.50.0",
+    "ts-node": "^10.9.1"
+  },
+  "dependencies": {
+    "node-pandoc": "^0.3.0",
+    "typescript": "^5.2.2"
+  }
+}
